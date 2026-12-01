@@ -252,6 +252,7 @@ footer{padding:36px max(5vw,16px) 110px;border-top:1px solid var(--line);font-si
 /* float */
 .fwa{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--wa);color:#06301a;text-decoration:none;font:700 15px Poppins;padding:12px 18px 12px 14px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .fwa svg{width:30px;height:30px}
+.fwa{transition:opacity .4s,transform .4s,visibility .4s}.fwa.off{opacity:0;visibility:hidden;transform:translateY(24px) scale(.8);pointer-events:none}
 .fwa::before{content:"";position:absolute;inset:-6px;border-radius:99px;border:2px solid var(--wa);animation:ring 2.2s infinite;pointer-events:none}
 @keyframes ring{0%{opacity:.8;transform:scale(.95)}100%{opacity:0;transform:scale(1.15)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -475,7 +476,7 @@ footer{padding:36px max(5vw,16px) 110px;border-top:1px solid var(--line);font-si
  </div>
 </footer>
 
-<a class="fwa" href="#orcamento" data-go="" aria-label="Falar no WhatsApp"><svg><use href="#wa"/></svg><span>Orçamento rápido</span></a>
+<a class="fwa off" href="#orcamento" data-go="" aria-label="Falar no WhatsApp"><svg><use href="#wa"/></svg><span>Orçamento rápido</span></a>
 
 <script>
 {
@@ -532,6 +533,7 @@ document.querySelectorAll('a[data-go]').forEach(a=>a.addEventListener('click',e=
  if(v){const c=qf.querySelector('input[name=sv][value="'+v+'"]');if(c&&!c.checked){c.checked=true;upd()}}
  document.getElementById('orcamento').scrollIntoView({behavior:'smooth',block:'start'});
  setTimeout(()=>{const t=qf.querySelector('.fs:not(.wait) textarea:placeholder-shown,.fs:not(.wait) input[type=text]:placeholder-shown');(v&&t?t:qf.querySelector('input[name=sv]')).focus({preventScroll:true})},700)}));
+{const f=document.querySelector('.fwa'),h=document.querySelector('.hero').closest('section');const t=()=>f.classList.toggle('off',h.getBoundingClientRect().bottom>innerHeight*.35);addEventListener('scroll',t,{passive:true});addEventListener('resize',t);t()}
 const RVS='.rv,.rvl,.rvr,.rvz';
 const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(x=>{x.target.classList.toggle('in',x.isIntersecting)}),{threshold:.1,rootMargin:'0px 0px -6% 0px'}):null;
 document.querySelectorAll(RVS).forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.matches(RVS));const k=Math.max(0,sib.indexOf(el));el.style.transitionDelay=Math.min(k,6)*90+'ms';if(io)io.observe(el);else el.classList.add('in')});
