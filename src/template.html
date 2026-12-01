@@ -273,7 +273,7 @@ footer{padding:36px max(5vw,16px) 110px;border-top:1px solid var(--line);font-si
 @keyframes ring{0%{opacity:.8;transform:scale(.95)}100%{opacity:0;transform:scale(1.15)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(max-width:960px){nav{display:none}.cards,.steps{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}.mat,.rcta{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-@media(max-width:700px){.hero{grid-template-columns:1fr}.art{order:-1;max-width:420px}.hd .bw span{display:none}.hd .bw{padding:0 14px}.fwa span{display:none}.fwa{padding:14px}.box ul{grid-template-columns:1fr}.strip div{padding:16px 12px}}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero{gap:0}.htx{display:contents}.htx>*{order:0}.art{order:1;max-width:420px;margin:6px auto 26px}.htx>.ctas,.htx>.rate{order:2}.hd .bw span{display:none}.hd .bw{padding:0 14px}.fwa span{display:none}.fwa{padding:14px}.box ul{grid-template-columns:1fr}.strip div{padding:16px 12px}}
 @media(max-width:420px){.strip{grid-template-columns:1fr}.hd img{height:40px}}
 </style>
 </head>
@@ -295,7 +295,7 @@ footer{padding:36px max(5vw,16px) 110px;border-top:1px solid var(--line);font-si
 <main id="topo">
 <section class="band">
  <div class="wrap hero">
-  <div>
+  <div class="htx">
    <div class="pill rvl"><span class="dot"></span>Atendimento 24h, todos os dias</div>
    <h1 class="rvl">Marido de aluguel em Brasília, <span class="o">agende agora</span></h1>
    <p class="lead rvl">Encanador, eletricista e montador. Levamos o material, você não sai de casa.</p>
