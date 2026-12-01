@@ -78,6 +78,55 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:#fff}
 .card li{display:flex;gap:10px;color:#dfe3f3;font-size:15px}
 .card li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--org) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
 .card .btn{margin-top:auto}
+/* simulator */
+.sim{background:var(--navy);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,32px)}
+.probs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.probs button{min-height:46px;padding:0 18px;border-radius:99px;border:1.5px solid rgba(255,255,255,.2);background:transparent;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;transition:all .2s}
+.probs button:hover{border-color:var(--org)}
+.probs button[aria-checked=true]{background:var(--org);border-color:var(--org);box-shadow:0 8px 20px rgba(244,122,32,.35)}
+.simg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:stretch}
+.lanes{display:grid;gap:14px}
+.lane{background:var(--navy3);border:1px solid var(--line);border-radius:16px;padding:16px 18px;transition:border-color .4s,box-shadow .4s}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.lt{font:700 16px Poppins}
+.ls{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--mut);white-space:nowrap}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;width:0;border-radius:9px;transition:width .6s ease}
+.bad .bar i{background:#8b93b8}.good .bar i{background:linear-gradient(90deg,var(--org),#3ee07a)}
+.lane ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.lane li{font-size:13.5px;padding:6px 11px;border-radius:9px;background:rgba(255,255,255,.04);color:rgba(255,255,255,.28);border:1px dashed rgba(255,255,255,.12);transition:all .35s}
+.lane li.on{color:#fff;border-style:solid}
+.bad li.on{background:rgba(139,147,184,.18);border-color:rgba(139,147,184,.4)}
+.bad li.warn.on{background:rgba(229,72,77,.16);border-color:rgba(229,72,77,.5);color:#ffb3b5}
+.good li.on{background:rgba(244,122,32,.16);border-color:rgba(244,122,32,.55)}
+.good li.win.on{background:#3ee07a;border-color:#3ee07a;color:#05301a;font-weight:700;animation:pop2 .5s cubic-bezier(.3,1.6,.5,1)}
+.good.done{border-color:#3ee07a;box-shadow:0 0 0 4px rgba(62,224,122,.15)}
+.good.done .ls{background:#3ee07a;color:#05301a}
+.bad.done .ls{background:rgba(229,72,77,.2);color:#ffb3b5}
+.tally{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tally div{border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.04);display:flex;align-items:center;gap:12px}
+.tally b{font:800 30px Poppins;color:#ffb3b5;min-width:24px}
+.tally .g b{color:#3ee07a}
+.tally span{font-size:13px;color:var(--mut);line-height:1.3}
+.kit{position:relative;background:radial-gradient(circle at 50% 30%,rgba(244,122,32,.22),transparent 65%),var(--navy3);border:1px solid var(--line);border-radius:18px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.tb{position:relative;width:200px;height:130px;margin-top:70px;perspective:600px}
+.base{position:absolute;inset:30px 0 0;border-radius:12px 12px 16px 16px;background:linear-gradient(180deg,#ff8a2e,#d9600c);box-shadow:inset 0 -8px 0 rgba(0,0,0,.18),0 16px 30px rgba(0,0,0,.4)}
+.base .lock{position:absolute;left:50%;top:6px;width:30px;height:16px;margin-left:-15px;border-radius:4px;background:#ffe1c7}
+.base .brand{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:800 15px Poppins;color:#fff;opacity:.9}
+.lid{position:absolute;left:-4px;right:-4px;top:0;height:36px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,#ffa057,#f47a20);transform-origin:50% 100%;transition:transform .7s cubic-bezier(.3,1.4,.5,1);z-index:2;box-shadow:0 -2px 0 rgba(255,255,255,.25) inset}
+.hdl{position:absolute;left:50%;top:-16px;width:70px;height:20px;margin-left:-35px;border:6px solid #ffb57a;border-bottom:0;border-radius:12px 12px 0 0}
+.tb.open .lid{transform:rotateX(-115deg) translateY(-4px)}
+.items{position:absolute;left:12px;right:12px;top:16px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;align-content:flex-start;gap:8px;pointer-events:none;min-height:64px}
+.items span{font-size:13px;font-weight:700;padding:7px 12px;border-radius:99px;background:#fff;color:#09102a;box-shadow:0 8px 20px rgba(0,0,0,.35);opacity:0;transform:translateY(90px) scale(.4);transition:opacity .45s,transform .6s cubic-bezier(.3,1.5,.5,1)}
+.items span.up{opacity:1;transform:none}
+.items span.key{background:#3ee07a;color:#05301a}
+#simcta{width:100%;margin-top:4px}
+.replay{background:none;border:0;color:var(--mut);font:600 14px Inter;cursor:pointer;min-height:44px}
+.replay:hover{color:#fff}
+.simnote{font-size:13px;color:var(--mut);margin:14px 0 0}
+@media(max-width:860px){.simg{grid-template-columns:1fr}.kit{order:-1}}
+@media(max-width:600px){.probs{gap:8px}.probs button{min-height:42px;padding:0 14px;font-size:14px}.tb{transform:scale(.85)}}
+@media(max-width:420px){.tally{grid-template-columns:1fr}}
 /* material */
 .mat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .box{background:linear-gradient(160deg,var(--org) 0%,#d9600c 100%);border-radius:22px;padding:clamp(24px,3vw,40px);color:#fff}
@@ -101,6 +150,7 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:#fff}
 .step.on span{background:var(--org);color:#fff;border-color:var(--org2);box-shadow:0 0 0 8px rgba(244,122,32,.18),0 10px 30px rgba(244,122,32,.45);animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
 .step.on span::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid var(--org);animation:wave 1.4s ease-out}
 .step h3,.step p{transition:opacity .5s .15s}
+@keyframes pop2{0%{transform:scale(.6)}100%{transform:scale(1)}}
 @keyframes pop{0%{transform:scale(.5) rotate(-90deg)}100%{transform:scale(1) rotate(0)}}
 @keyframes wave{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.8)}}
 @media(max-width:960px){.steps{gap:34px;padding-left:92px}.sline{left:34px;right:auto;top:10px;bottom:10px;width:4px;height:auto}.sline i{width:100%;height:calc(var(--p)*100%)}.step{text-align:left;padding:0;transform:translateX(30px)}.step span{position:absolute;left:-92px;top:-6px;margin:0}}
@@ -274,19 +324,27 @@ footer{padding:36px max(5vw,16px) 110px;border-top:1px solid var(--line);font-si
 </section>
 
 <section class="band alt" id="material">
- <div class="wrap mat">
-  <div>
+ <div class="wrap">
+  <div class="rv sec-h">
    <h2>Você não precisa sair de casa para <span class="o">comprar nada</span></h2>
-   <p class="lead">O profissional da ReparaLar já leva o material necessário para o atendimento, disponível para venda na hora. O serviço começa e termina na mesma visita.</p>
-   <div class="vs">
-    <div class="x"><span class="n">✕</span><p><b>O jeito comum:</b> o técnico chega, descobre a peça que falta, você vai até a loja e marca outro dia.</p></div>
-    <div class="ok"><span class="n">✓</span><p><b>Com a ReparaLar:</b> a peça já está na maleta, o serviço sai hoje e você paga tudo num só lugar.</p></div>
-   </div>
+   <p class="lead">O profissional da ReparaLar já leva o material necessário para o atendimento, disponível para venda na hora. Escolha um problema e veja a diferença:</p>
   </div>
-  <div class="rv box">
-   <h3>Material disponível no atendimento</h3>
-   <p>Itens de uso frequente para resolver na primeira visita:</p>
-   <ul><li>Resistências de chuveiro</li><li>Reparos de torneira e registro</li><li>Sifões, engates e vedantes</li><li>Kits de descarga</li><li>Tomadas e interruptores</li><li>Disjuntores e fios</li><li>Buchas, parafusos e suportes</li><li>Fita veda-rosca e silicone</li></ul>
+  <div class="sim rv" id="sim">
+   <div class="probs" role="radiogroup" aria-label="Escolha o problema" id="probs"></div>
+   <div class="simg">
+    <div class="lanes">
+     <div class="lane bad" id="laneA"><div class="lh"><span class="lt">O jeito comum</span><span class="ls" id="stA">aguardando</span></div><div class="bar"><i id="barA"></i></div><ol id="stepsA"></ol></div>
+     <div class="lane good" id="laneB"><div class="lh"><span class="lt">Com a ReparaLar</span><span class="ls" id="stB">aguardando</span></div><div class="bar"><i id="barB"></i></div><ol id="stepsB"></ol></div>
+     <div class="tally"><div><b id="tA">0</b><span>idas à loja no jeito comum</span></div><div class="g"><b>0</b><span>idas à loja com a ReparaLar</span></div></div>
+    </div>
+    <div class="kit">
+     <div class="tb" id="tb" aria-hidden="true"><div class="lid"><span class="hdl"></span></div><div class="base"><span class="lock"></span><span class="brand">ReparaLar</span></div></div>
+     <div class="items" id="items" aria-live="polite"></div>
+     <a class="btn bw" href="https://wa.me/5561984882026?text=Ol%C3%A1%2C%20ReparaLar%21%20Vim%20pelo%20site.%20Quero%20resolver%20na%20mesma%20visita%2C%20com%20o%20material%20de%20voc%C3%AAs.%20Pode%20me%20passar%20um%20or%C3%A7amento%3F" target="_blank" rel="noopener" id="simcta"><svg><use href="#wa"/></svg><span>Chamar agora</span></a>
+     <button type="button" class="replay" id="replay">↻ Ver de novo</button>
+    </div>
+   </div>
+   <p class="simnote">Simulação ilustrativa de um atendimento.</p>
   </div>
  </div>
 </section>
@@ -400,6 +458,36 @@ const st=document.getElementById('steps'),sts=[...st.querySelectorAll('.step')];
 const prog=()=>{tk=0;const r=st.getBoundingClientRect(),vh=innerHeight;const p=Math.max(0,Math.min(1,(vh*.8-r.top)/(r.height+vh*.25)));st.style.setProperty('--p',p.toFixed(3));sts.forEach((s,i)=>{if(p>=i/(sts.length-1)*.92+.02||p>=1)s.classList.add('on')})};
 addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(prog)}},{passive:true});addEventListener('resize',prog);prog();
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){sts.forEach(s=>s.classList.add('on'));st.style.setProperty('--p',1)}
+const P={
+ chuveiro:{l:"Chuveiro queimado",k:"Resistência nova",it:["Resistência nova","Fita isolante","Conectores"]},
+ torneira:{l:"Torneira pingando",k:"Reparo de vedação",it:["Reparo de vedação","Fita veda-rosca","Engate flexível"]},
+ tomada:{l:"Tomada ou disjuntor",k:"Disjuntor",it:["Disjuntor","Tomada nova","Fio e conectores"]},
+ suporte:{l:"Instalar suporte ou cortina",k:"Buchas e parafusos",it:["Buchas e parafusos","Suporte","Broca certa"]}};
+const SA=["Técnico chega e avalia","Falta a peça","Você sai para comprar","Trânsito e fila na loja","Volta para casa","Serviço fica para outro dia"];
+const SB=["Profissional chega e avalia","Peça certa sai da maleta","Resolvido na mesma visita ✓"];
+const $=id=>document.getElementById(id);
+const pr=$('probs');let cur='chuveiro',timers=[];
+pr.innerHTML=Object.entries(P).map(([k,v])=>`<button type="button" role="radio" aria-checked="${k===cur}" data-k="${k}">${esc(v.l)}</button>`).join('');
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const run=()=>{
+ timers.forEach(clearTimeout);timers=[];
+ const p=P[cur];
+ $('stepsA').innerHTML=SA.map((s,i)=>`<li class="${i===1||i===5?'warn':''}">${esc(s)}</li>`).join('');
+ $('stepsB').innerHTML=SB.map((s,i)=>`<li class="${i===2?'win':''}">${esc(s.replace('peça',p.k.toLowerCase()).replace('Peça certa',p.k))}</li>`).join('');
+ ['laneA','laneB'].forEach(x=>$(x).classList.remove('done'));
+ $('barA').style.width=$('barB').style.width='0';$('stA').textContent=$('stB').textContent='em andamento';$('tA').textContent='0';
+ const tb=$('tb'),its=$('items');tb.classList.remove('open');
+ its.innerHTML=p.it.map(t=>`<span class="${t===p.k?'key':''}">${esc(t)}</span>`).join('');
+ const T=800,la=[...$('stepsA').children],lb=[...$('stepsB').children];
+ la.forEach((li,i)=>later(()=>{li.classList.add('on');$('barA').style.width=((i+1)/la.length*100)+'%';if(i===2)$('tA').textContent='1';if(i===la.length-1){$('laneA').classList.add('done');$('stA').textContent='ainda não resolvido'}},300+i*T));
+ lb.forEach((li,i)=>later(()=>{li.classList.add('on');$('barB').style.width=((i+1)/lb.length*100)+'%';
+   if(i===1){tb.classList.add('open');[...its.children].forEach((c,j)=>later(()=>c.classList.add('up'),250+j*180))}
+   if(i===lb.length-1){$('laneB').classList.add('done');$('stB').textContent='resolvido'}},300+i*T*1.2));
+};
+pr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;pr.querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',x===b));run()});
+$('replay').onclick=run;
+let started=false;
+if('IntersectionObserver' in window){const so=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;run();so.disconnect()}},{threshold:.35});so.observe($('sim'))}else run();
 pick.addEventListener('mouseover',e=>{const b=e.target.closest('button');if(b)pick.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.n<=+b.dataset.n))});
 }
 </script>
