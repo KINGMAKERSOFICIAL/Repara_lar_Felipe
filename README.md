@@ -16,3 +16,9 @@ Página única (`index.html`) com CSS, JS e imagens embutidos. Para publicar, ba
 - `assets/felipe-maia.jpg`: foto do Felipe (sem o texto de fundo).
 - `assets/logo.jpg`: logo da ReparaLar.
 - `assets/itens/`: maleta (fechada e aberta) e os 14 itens de material, sem fundo.
+- `assets/compartilhar.jpg`: imagem de compartilhamento (1200x630) usada no WhatsApp e nas redes sociais. O modelo está em `src/compartilhar.html`.
+- `assets/icone-512.png`, `assets/apple-touch-icon.png`, `assets/favicon-48.png`: ícones do site.
+
+## SEO e compartilhamento
+
+O título, a descrição, as tags Open Graph/Twitter e os dados estruturados usam o nome do perfil do Google, "Repara Lar- Marido de aluguel 24h". As imagens de compartilhamento são carregadas pelo endereço público do GitHub (`IMGBASE` em `src/build.py`). Quando o site estiver no domínio próprio, troque `IMGBASE` e rode o build de novo.
