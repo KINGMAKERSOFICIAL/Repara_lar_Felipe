@@ -227,6 +227,7 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:#fff}
 .track{display:flex;gap:16px;width:max-content;animation:marq 55s linear infinite}
 .revs:hover .track,.revs:focus-within .track{animation-play-state:paused}
 @keyframes marq{to{transform:translateX(calc(-50% - 8px))}}
+@media(max-width:700px){.revs{-webkit-mask-image:none;mask-image:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;opacity:1!important;transform:none!important;margin-inline:-20px;padding:4px 20px}.revs::-webkit-scrollbar{display:none}.track{animation:none!important;width:max-content;transform:none}.rev{flex:0 0 min(82vw,340px);scroll-snap-align:center}}
 .rev{flex:0 0 340px;background:#fff;color:#1d2340;border-radius:16px;padding:22px;display:flex;flex-direction:column}
 .rev p{color:#3a4161;font-size:15px;flex:1}
 .who{display:flex;align-items:center;gap:12px;margin-bottom:10px}
@@ -510,6 +511,10 @@ const R=[
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const card=(r,hid)=>`<article class="rev"${hid?' aria-hidden="true"':''}><div class="who"><span class="av" style="background:${r[3]}">${esc(r[0][0])}</span><div><b>${esc(r[0])}</b><small>${esc(r[1])}</small></div><svg style="width:22px;height:22px;margin-left:auto"><use href="#g"/></svg></div><div class="stars" aria-label="5 estrelas">★★★★★</div><p>“${esc(r[2])}”</p></article>`;
 document.getElementById('revs').innerHTML=R.map(r=>card(r)).join('')+R.map(r=>card(r,1)).join('');
+{const rv=document.querySelector('.revs'),mq=matchMedia('(max-width:700px)');let hold=0,ht;
+ const stop=()=>{hold=1;clearTimeout(ht);ht=setTimeout(()=>hold=0,6000)};['touchstart','pointerdown','wheel'].forEach(e=>rv.addEventListener(e,stop,{passive:true}));
+ setInterval(()=>{if(!mq.matches||hold||document.hidden)return;const c=rv.querySelector('.rev');if(!c)return;const st=c.offsetWidth+16,half=rv.scrollWidth/2;
+  if(rv.scrollLeft+st>=half+2){rv.scrollTo({left:rv.scrollLeft-half,behavior:'auto'})}rv.scrollBy({left:st,behavior:'smooth'})},3500)}
 
 const G=[["Encanador","Instalação de chuveiro"],["Hidráulica","Instalação de ducha"],["Instalação","Coifa de cozinha"],["Eletrodomésticos","Cooktop e fogão"],["Hidráulica","Torneira e pia"],["Acabamento","Registro de parede"],["Eletricista","Luminárias e spots"],["Montagem","Montagem de berço"]];
 const PH=PHOTOS;
