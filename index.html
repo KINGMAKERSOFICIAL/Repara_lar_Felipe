@@ -79,6 +79,7 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:#fff}
 .card li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--org) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
 .card .btn{margin-top:auto}
 /* material */
+.mat.one{grid-template-columns:minmax(0,1fr);max-width:820px}.mat.one .vs{grid-template-columns:1fr 1fr}@media(max-width:700px){.mat.one .vs{grid-template-columns:1fr}}
 .bxh{display:flex;align-items:center;gap:14px;margin-bottom:6px}.bxh h3{margin:0}
 .mini{position:relative;flex:none;width:52px;height:40px;margin-top:10px}
 .mini::before{content:"";position:absolute;inset:10px 0 0;border-radius:6px;background:#09102a}
@@ -292,7 +293,7 @@ footer{padding:36px max(5vw,16px) 110px;border-top:1px solid var(--line);font-si
 </section>
 
 <section class="band alt" id="material">
- <div class="wrap mat" id="mat">
+ <div class="wrap mat one" id="mat">
   <div>
    <h2>Você não precisa sair de casa para <span class="o">comprar nada</span></h2>
    <p class="lead">O profissional da ReparaLar já leva o material necessário para o atendimento, disponível para venda na hora. O serviço começa e termina na mesma visita.</p>
@@ -300,11 +301,6 @@ footer{padding:36px max(5vw,16px) 110px;border-top:1px solid var(--line);font-si
     <div class="x"><span class="n">✕</span><p><b>O jeito comum:</b> o técnico chega, descobre a peça que falta, você vai até a loja e marca outro dia.</p></div>
     <div class="ok"><span class="n">✓</span><p><b>Com a ReparaLar:</b> a peça já está na maleta, o serviço sai hoje e você paga tudo num só lugar.</p></div>
    </div>
-  </div>
-  <div class="box">
-   <div class="bxh"><span class="mini" aria-hidden="true"><i></i></span><h3>Material disponível no atendimento</h3></div>
-   <p>Itens de uso frequente para resolver na primeira visita:</p>
-   <ul><li>Resistências de chuveiro</li><li>Reparos de torneira e registro</li><li>Sifões, engates e vedantes</li><li>Kits de descarga</li><li>Tomadas e interruptores</li><li>Disjuntores e fios</li><li>Buchas, parafusos e suportes</li><li>Fita veda-rosca e silicone</li></ul>
   </div>
  </div>
 </section>
