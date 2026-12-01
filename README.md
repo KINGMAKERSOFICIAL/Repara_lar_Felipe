@@ -22,3 +22,7 @@ Página única (`index.html`) com CSS, JS e imagens embutidos. Para publicar, ba
 ## SEO e compartilhamento
 
 O título, a descrição, as tags Open Graph/Twitter e os dados estruturados usam o nome do perfil do Google, "Repara Lar- Marido de aluguel 24h". As imagens de compartilhamento são carregadas pelo endereço público do GitHub (`IMGBASE` em `src/build.py`). Quando o site estiver no domínio próprio, troque `IMGBASE` e rode o build de novo.
+- `llms.txt`: resumo do negócio em texto simples para assistentes de IA (ChatGPT, Gemini, Claude, Perplexity).
+- `robots.txt`: libera o Google, o Bing e os robôs das IAs para lerem o site.
+
+Palavras-chave trabalhadas: "Repara Lar- Marido de aluguel 24h", "SOS faz tudo", "faz tudo em Brasília", "marido de aluguel 24h". As perguntas frequentes viram dados estruturados FAQPage automaticamente no build.
