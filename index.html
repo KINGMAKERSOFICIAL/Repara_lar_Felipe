@@ -92,9 +92,19 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:#fff}
 .vs .ok .n{background:var(--org);color:#fff}
 .vs p{margin:0}.vs b{color:#fff}
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
-.step{border-top:3px solid var(--org);padding-top:18px}
-.step span{font:800 44px Poppins;color:var(--org);display:block;line-height:1;margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;position:relative;--p:0}
+.sline{position:absolute;left:calc(100%/6);right:calc(100%/6);top:34px;height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.sline i{display:block;height:100%;width:calc(var(--p)*100%);background:linear-gradient(90deg,var(--org),var(--org2));box-shadow:0 0 14px var(--org)}
+.step{position:relative;text-align:center;padding:0 8px;opacity:.35;transform:translateY(30px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.step.on{opacity:1;transform:none}
+.step span{position:relative;z-index:1;width:72px;height:72px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;font:800 28px Poppins;color:var(--mut);background:var(--navy3);border:3px solid rgba(255,255,255,.15);transition:background .4s,color .4s,border-color .4s,box-shadow .4s}
+.step.on span{background:var(--org);color:#fff;border-color:var(--org2);box-shadow:0 0 0 8px rgba(244,122,32,.18),0 10px 30px rgba(244,122,32,.45);animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+.step.on span::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid var(--org);animation:wave 1.4s ease-out}
+.step h3,.step p{transition:opacity .5s .15s}
+@keyframes pop{0%{transform:scale(.5) rotate(-90deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes wave{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.8)}}
+@media(max-width:960px){.steps{gap:34px;padding-left:92px}.sline{left:34px;right:auto;top:10px;bottom:10px;width:4px;height:auto}.sline i{width:100%;height:calc(var(--p)*100%)}.step{text-align:left;padding:0;transform:translateX(30px)}.step span{position:absolute;left:-92px;top:-6px;margin:0}}
+@media(prefers-reduced-motion:reduce){.step{opacity:1;transform:none}}
 /* gallery */
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .ph{margin:0;border-radius:16px;overflow:hidden;position:relative;aspect-ratio:1/1;background:var(--navy3);border:1px solid var(--line)}
@@ -284,10 +294,10 @@ footer{padding:36px max(5vw,16px) 110px;border-top:1px solid var(--line);font-si
 <section class="band">
  <div class="wrap">
   <div class="rv sec-h"><h2>Como funciona</h2></div>
-  <div class="steps">
-   <div class="rv step"><span>1</span><h3>Mande uma mensagem</h3><p>Conte o problema e, se puder, envie uma foto pelo WhatsApp. Respondemos 24 horas por dia.</p></div>
-   <div class="rv step"><span>2</span><h3>Receba o orçamento</h3><p>Valor claro antes de começar, já com o material se for preciso. Sem surpresa no fim.</p></div>
-   <div class="rv step"><span>3</span><h3>Serviço resolvido</h3><p>O profissional vai até você com as ferramentas e as peças, faz o reparo e deixa tudo limpo.</p></div>
+  <div class="steps" id="steps"><div class="sline" aria-hidden="true"><i></i></div>
+   <div class="step"><span>1</span><h3>Mande uma mensagem</h3><p>Conte o problema e, se puder, envie uma foto pelo WhatsApp. Respondemos 24 horas por dia.</p></div>
+   <div class="step"><span>2</span><h3>Receba o orçamento</h3><p>Valor claro antes de começar, já com o material se for preciso. Sem surpresa no fim.</p></div>
+   <div class="step"><span>3</span><h3>Serviço resolvido</h3><p>O profissional vai até você com as ferramentas e as peças, faz o reparo e deixa tudo limpo.</p></div>
   </div>
  </div>
 </section>
@@ -386,6 +396,10 @@ const set=n=>{pick.querySelectorAll('button').forEach(b=>{const on=+b.dataset.n<
 pick.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(+b.dataset.n)});
 const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12}):null;
 const rvAll=()=>document.querySelectorAll('.rv:not(.in)').forEach((el,i)=>{if(io){el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)}else el.classList.add('in')});rvAll();
+const st=document.getElementById('steps'),sts=[...st.querySelectorAll('.step')];let tk=0;
+const prog=()=>{tk=0;const r=st.getBoundingClientRect(),vh=innerHeight;const p=Math.max(0,Math.min(1,(vh*.8-r.top)/(r.height+vh*.25)));st.style.setProperty('--p',p.toFixed(3));sts.forEach((s,i)=>{if(p>=i/(sts.length-1)*.92+.02||p>=1)s.classList.add('on')})};
+addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(prog)}},{passive:true});addEventListener('resize',prog);prog();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){sts.forEach(s=>s.classList.add('on'));st.style.setProperty('--p',1)}
 pick.addEventListener('mouseover',e=>{const b=e.target.closest('button');if(b)pick.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.n<=+b.dataset.n))});
 }
 </script>
