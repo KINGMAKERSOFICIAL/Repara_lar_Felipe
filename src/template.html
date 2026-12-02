@@ -327,7 +327,7 @@ footer{padding:36px max(5vw,16px) 110px;border-top:1px solid var(--line);font-si
    <ul class="fben"><li>Resposta 24h</li><li>Orçamento antes de começar</li><li>Material na maleta</li></ul>
   </div>
   <form class="qf rvr" id="qf" novalidate>
-   <div class="qprog" aria-hidden="true"><span id="qpt">Passo 1 de 5</span><div class="qbar"><i id="qpb"></i></div></div>
+   <div class="qprog" aria-hidden="true"><span id="qpt">Passo 1 de 4</span><div class="qbar"><i id="qpb"></i></div></div>
    <div class="fs" data-s="1"><fieldset><legend>1. Qual serviço você precisa?</legend>
     <div class="opts" id="qsv">
      <label><input type="checkbox" name="sv" value="Encanador"><span>Encanador</span></label>
@@ -339,10 +339,8 @@ footer{padding:36px max(5vw,16px) 110px;border-top:1px solid var(--line);font-si
    <div class="fs wait" data-s="2"><label class="fl" for="qds">2. Descreva a situação</label>
    <textarea id="qds" rows="3" maxlength="500" placeholder="Ex.: chuveiro queimou e está sem água quente" required></textarea></div>
    <div class="fs wait" data-s="3"><label class="fl" for="qbr">3. Bairro / região</label><input id="qbr" type="text" maxlength="60" placeholder="Ex.: Lago Norte" required></div>
-   <div class="fs wait" data-s="4"><label class="fl" for="qen">4. Endereço</label>
-   <input id="qen" type="text" maxlength="140" autocomplete="street-address" placeholder="Rua, quadra, número, complemento" required></div>
-   <div class="fs wait" data-s="5">
-    <fieldset><legend>5. Quando?</legend>
+   <div class="fs wait" data-s="4">
+    <fieldset><legend>4. Quando?</legend>
      <div class="opts" id="qqd">
       <label><input type="radio" name="qd" value="Urgente, agora" checked><span>Urgente, agora</span></label>
       <label><input type="radio" name="qd" value="Hoje"><span>Hoje</span></label>
@@ -529,17 +527,16 @@ const qf=document.getElementById('qf');
 qf.addEventListener('submit',e=>{e.preventDefault();
  const g=id=>document.getElementById(id),err=g('qerr');
  const sv=[...qf.querySelectorAll('input[name=sv]:checked')].map(x=>x.value);
- const ds=g('qds').value.trim(),nm=g('qnm').value.trim(),br=g('qbr').value.trim(),en=g('qen').value.trim();
+ const ds=g('qds').value.trim(),nm=g('qnm').value.trim(),br=g('qbr').value.trim();
  const qd=(qf.querySelector('input[name=qd]:checked')||{}).value||'';
- ['qds','qbr','qen'].forEach(i=>g(i).classList.toggle('bad',!g(i).value.trim()));
- if(!ds||!br||!en){err.textContent='Preencha a situação, o bairro e o endereço.';(!ds?g('qds'):!br?g('qbr'):g('qen')).focus();return}
+ ['qds','qbr'].forEach(i=>g(i).classList.toggle('bad',!g(i).value.trim()));
+ if(!ds||!br){err.textContent='Preencha a situação e o bairro.';(!ds?g('qds'):g('qbr')).focus();return}
  err.textContent='';
  const msg=['Olá, ReparaLar! Vim pelo site e quero um orçamento.',
   nm?'*Nome:* '+nm:'',
   '*Serviço:* '+(sv.length?sv.join(', '):'Não sei / outro'),
   '*Situação:* '+ds,
   '*Bairro:* '+br,
-  '*Endereço:* '+en,
   '*Quando:* '+qd].filter(Boolean).join('\n');
  const url='https://wa.me/5561984882026?text='+encodeURIComponent(msg);
  const a=g('qlink');a.href=url;a.hidden=false;
@@ -547,10 +544,10 @@ qf.addEventListener('submit',e=>{e.preventDefault();
  if(w){try{w.opener=null}catch(_){}}else{try{a.click()}catch(_){}}
 });
 const FS=[...qf.querySelectorAll('.fs')];
-const done=[()=>qf.querySelector('input[name=sv]:checked'),()=>document.getElementById('qds').value.trim().length>=3,()=>document.getElementById('qbr').value.trim().length>=2,()=>document.getElementById('qen').value.trim().length>=4];
+const done=[()=>qf.querySelector('input[name=sv]:checked'),()=>document.getElementById('qds').value.trim().length>=3,()=>document.getElementById('qbr').value.trim().length>=2];
 const upd=()=>{let n=1;for(let i=0;i<done.length;i++){if(done[i]())n=i+2;else break}
  FS.forEach((f,i)=>{const show=i<n;if(show&&f.classList.contains('wait')){f.classList.remove('wait');f.classList.add('new');setTimeout(()=>f.classList.remove('new'),700)}});
- document.getElementById('qpt').textContent=n>=5?'Último passo':'Passo '+n+' de 5';document.getElementById('qpb').style.width=(n*20)+'%'};
+ document.getElementById('qpt').textContent=n>=4?'Último passo':'Passo '+n+' de 4';document.getElementById('qpb').style.width=(n*25)+'%'};
 qf.addEventListener('input',upd);qf.addEventListener('change',upd);
 document.querySelectorAll('a[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const v=a.dataset.go;
  if(v){const c=qf.querySelector('input[name=sv][value="'+v+'"]');if(c&&!c.checked){c.checked=true;upd()}}
