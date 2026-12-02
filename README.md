@@ -6,7 +6,7 @@ Página de vendas da **ReparaLar Marido de Aluguel 24h** (Brasília/DF).
 - WhatsApp: (61) 98488-2026
 - Avaliações e fotos do perfil do Google
 
-Página única (`index.html`) com CSS, JS e imagens embutidos. Para publicar, basta hospedar o arquivo (GitHub Pages, Netlify, Vercel ou domínio próprio). O site está configurado para https://reparalar.online via GitHub Pages (arquivo `CNAME`).
+Página única (`index.html`) com CSS, JS e imagens embutidos. Para publicar, basta hospedar o arquivo (GitHub Pages, Netlify, Vercel ou domínio próprio). O site está configurado para https://reparalarbsb.online via GitHub Pages (arquivo `CNAME`).
 
 ## Estrutura
 

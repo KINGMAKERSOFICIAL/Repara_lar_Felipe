@@ -6,7 +6,7 @@ P = lambda *a: os.path.join(R0, *a)
 def uri(path, mime):
     return 'data:image/%s;base64,' % mime + base64.b64encode(open(path, 'rb').read()).decode()
 # Endereço público do site (precisa ser absoluto para Google, WhatsApp e redes).
-SITE = 'https://reparalar.online'
+SITE = 'https://reparalarbsb.online'
 IMGBASE = SITE + '/assets'
 h = open(P('src', 'template.html'), encoding='utf-8').read()
 h = h.replace('IMGBASE', IMGBASE).replace('SITEURL', SITE)
