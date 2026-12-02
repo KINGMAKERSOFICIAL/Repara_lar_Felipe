@@ -278,7 +278,9 @@ footer{padding:36px max(5vw,16px) 110px;border-top:1px solid var(--line);font-si
 @keyframes ring{0%{opacity:.8;transform:scale(.95)}100%{opacity:0;transform:scale(1.15)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(max-width:960px){nav{display:none}.cards,.steps{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}.mat,.rcta{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-@media(max-width:700px){.hero{grid-template-columns:1fr}.hero{gap:0}.htx{display:contents}.htx>*{order:0}.art{order:1;max-width:380px;margin:10px auto 26px}.hero-band .hero{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);column-gap:10px;align-items:center}.htx>.pill,.htx>h1,.htx>.ctas,.htx>.rate{grid-column:1/-1}.htx>.lead{order:1;grid-column:1;margin:0;font-size:15px;line-height:1.45;align-self:center;border-left:3px solid var(--org);padding-left:10px}.hero-band .art{grid-column:2;margin:14px -4vw 26px 0;max-width:none}.hero-band .hname{bottom:44px;padding:5px 10px}.hero-band .hname b{font-size:14px}.hero-band .htx{padding-bottom:0}.hero-band{padding-bottom:clamp(40px,6vw,88px)}.htx>.ctas,.htx>.rate{order:2}.hd .bw span{display:none}.hd .bw{padding:0 14px}.fwa span{display:none}.fwa{padding:14px}.box ul{grid-template-columns:1fr}.strip div{padding:16px 12px}}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero{gap:0}.htx{display:contents}.htx>*{order:0}.art{order:1;max-width:380px;margin:10px auto 26px}.hero-band .hero{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);column-gap:10px;align-items:center}.htx>.pill,.htx>h1,.htx>.ctas,.htx>.rate{grid-column:1/-1}.htx>.lead{order:1;grid-column:1;margin:0;font-size:15px;line-height:1.45;align-self:center;border-left:3px solid var(--org);padding-left:10px}.hero-band .art{grid-column:2;margin:14px -4vw 26px 0;max-width:none}.hero-band .hname{bottom:44px;padding:5px 10px}.hero-band .hname b{font-size:14px}.hero-band .htx{padding-bottom:0}.hero-band{padding-bottom:clamp(40px,6vw,88px)}.htx>.ctas,.htx>.rate{order:3}.hd .bw span{display:none}.hd .bw{padding:0 14px}.fwa span{display:none}.fwa{padding:14px}.box ul{grid-template-columns:1fr}.strip div{padding:16px 12px}}
+.hstrip{display:none}
+@media(max-width:700px){.strip:not(.hstrip){display:none}.hstrip{display:grid;grid-column:1/-1;order:2;grid-template-columns:1fr 1fr!important;margin:0 -16px 24px;border-radius:0}.hstrip div{padding:14px 12px;gap:10px}.hstrip svg{width:26px;height:26px}.hstrip b{font-size:14px}.hstrip span{font-size:12px;line-height:1.3;display:block}.hero-band .art{margin-bottom:0}}
 @media(max-width:420px){.strip{grid-template-columns:1fr}.hd img{height:40px}}
 </style>
 </head>
@@ -304,6 +306,12 @@ footer{padding:36px max(5vw,16px) 110px;border-top:1px solid var(--line);font-si
    <div class="pill rvl"><span class="dot"></span>Atendimento 24h, todos os dias</div>
    <h1 class="rvl">Marido de aluguel em Brasília, <span class="o">agende agora</span></h1>
    <p class="lead rvl">Encanador, eletricista e montador. Levamos o material, você não sai de casa.</p>
+<div class="strip hstrip" role="list" aria-hidden="true">
+    <div role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p style="margin:0"><b>24 horas</b><span>Até de madrugada</span></p></div>
+    <div role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18"/></svg><p style="margin:0"><b>Material na hora</b><span>Peças à venda na visita</span></p></div>
+    <div role="listitem"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.3l7-.7z"/></svg><p style="margin:0"><b>Nota 5,0</b><span>80 avaliações no Google</span></p></div>
+    <div role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><p style="margin:0"><b>Asas e Lagos</b><span>Noroeste e Sudoeste também</span></p></div>
+   </div>
    <div class="ctas rvl">
     <a class="btn bw" href="#orcamento" data-go=""><svg><use href="#wa"/></svg>Pedir orçamento no WhatsApp</a>
     <a class="btn bg" href="#orcamento">Preencher orçamento</a>
