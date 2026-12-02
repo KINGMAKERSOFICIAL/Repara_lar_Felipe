@@ -5,11 +5,11 @@ R0 = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(R0, *a)
 def uri(path, mime):
     return 'data:image/%s;base64,' % mime + base64.b64encode(open(path, 'rb').read()).decode()
-# Endereço público das imagens de compartilhamento (precisa ser absoluto).
-# Quando o site estiver no domínio próprio, troque para algo como https://www.reparalarbsb.com/assets
-IMGBASE = 'https://raw.githubusercontent.com/KINGMAKERSOFICIAL/Repara_lar_Felipe/main/assets'
+# Endereço público do site (precisa ser absoluto para Google, WhatsApp e redes).
+SITE = 'https://reparalar.online'
+IMGBASE = SITE + '/assets'
 h = open(P('src', 'template.html'), encoding='utf-8').read()
-h = h.replace('IMGBASE', IMGBASE)
+h = h.replace('IMGBASE', IMGBASE).replace('SITEURL', SITE)
 h = h.replace('href="FAVICON"', 'href="' + uri(P('assets', 'favicon-48.png'), 'png') + '"')
 h = h.replace('href="APPLEICON"', 'href="' + uri(P('assets', 'apple-touch-icon.png'), 'png') + '"')
 items = [uri(P('assets', 'itens', 'item-%02d.webp' % i), 'webp') for i in range(1, 16)]

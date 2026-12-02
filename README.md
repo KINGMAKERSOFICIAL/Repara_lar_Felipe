@@ -6,7 +6,7 @@ Página de vendas da **ReparaLar Marido de Aluguel 24h** (Brasília/DF).
 - WhatsApp: (61) 98488-2026
 - Avaliações e fotos do perfil do Google
 
-Página única (`index.html`) com CSS, JS e imagens embutidos. Para publicar, basta hospedar o arquivo (GitHub Pages, Netlify, Vercel ou a hospedagem do domínio reparalarbsb.com).
+Página única (`index.html`) com CSS, JS e imagens embutidos. Para publicar, basta hospedar o arquivo (GitHub Pages, Netlify, Vercel ou domínio próprio). O site está configurado para https://reparalar.online via GitHub Pages (arquivo `CNAME`).
 
 ## Estrutura
 
@@ -21,7 +21,7 @@ Página única (`index.html`) com CSS, JS e imagens embutidos. Para publicar, ba
 
 ## SEO e compartilhamento
 
-O título, a descrição, as tags Open Graph/Twitter e os dados estruturados usam o nome do perfil do Google, "Repara Lar- Marido de aluguel 24h". As imagens de compartilhamento são carregadas pelo endereço público do GitHub (`IMGBASE` em `src/build.py`). Quando o site estiver no domínio próprio, troque `IMGBASE` e rode o build de novo.
+O título, a descrição, as tags Open Graph/Twitter e os dados estruturados usam o nome do perfil do Google, "Repara Lar- Marido de aluguel 24h". O endereço do site fica em `SITE`, no `src/build.py`.
 - `llms.txt`: resumo do negócio em texto simples para assistentes de IA (ChatGPT, Gemini, Claude, Perplexity).
 - `robots.txt`: libera o Google, o Bing e os robôs das IAs para lerem o site.
 
