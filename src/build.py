@@ -16,7 +16,7 @@ items = [uri(P('assets', 'itens', 'item-%02d.webp' % i), 'webp') for i in range(
 h = h.replace('"BOXC"', '"' + uri(P('assets', 'itens', 'maleta-fechada.webp'), 'webp') + '"')
 h = h.replace('"BOXO"', '"' + uri(P('assets', 'itens', 'maleta-aberta.webp'), 'webp') + '"')
 h = h.replace('__ITEMS__', json.dumps(items))
-h = h.replace('"FELIPE"', '"' + uri(P('assets', 'felipe-maia.jpg'), 'jpeg') + '"')
+h = h.replace('"FELIPE"', '"' + uri(P('assets', 'felipe-recorte.webp'), 'webp') + '"')
 def wa(t): return 'https://wa.me/5561984882026?text=' + u.quote(t)
 R = {'"WA_ENC"': wa('Olá, ReparaLar! Vim pelo site e preciso de um encanador. Pode me passar um orçamento?'),
      '"WA_ELE"': wa('Olá, ReparaLar! Vim pelo site e preciso de um eletricista. Pode me passar um orçamento?'),
