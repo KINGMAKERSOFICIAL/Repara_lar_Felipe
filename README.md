@@ -16,7 +16,7 @@ Página única (`index.html`) com CSS, JS e imagens embutidos. Para publicar, ba
 - `assets/felipe-maia.jpg`: foto do Felipe (sem o texto de fundo).
 - `assets/logo.jpg`: logo da ReparaLar.
 - `assets/itens/`: maleta (fechada e aberta) e os 14 itens de material, sem fundo.
-- `assets/compartilhar.jpg`: imagem de compartilhamento (1200x630) usada no WhatsApp e nas redes sociais. O modelo está em `src/compartilhar.html`.
+- `assets/compartilhar.jpg`: imagem de compartilhamento (1200x630) usada no WhatsApp e nas redes sociais. Atualmente é uma captura da primeira seção do site (o modelo antigo está em `src/compartilhar.html`).
 - `assets/icone-512.png`, `assets/apple-touch-icon.png`, `assets/favicon-48.png`: ícones do site.
 
 ## SEO e compartilhamento
