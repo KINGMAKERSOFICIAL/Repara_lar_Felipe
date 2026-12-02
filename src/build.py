@@ -12,7 +12,7 @@ h = open(P('src', 'template.html'), encoding='utf-8').read()
 h = h.replace('IMGBASE', IMGBASE)
 h = h.replace('href="FAVICON"', 'href="' + uri(P('assets', 'favicon-48.png'), 'png') + '"')
 h = h.replace('href="APPLEICON"', 'href="' + uri(P('assets', 'apple-touch-icon.png'), 'png') + '"')
-items = [uri(P('assets', 'itens', 'item-%02d.webp' % i), 'webp') for i in range(1, 15)]
+items = [uri(P('assets', 'itens', 'item-%02d.webp' % i), 'webp') for i in range(1, 16)]
 h = h.replace('"BOXC"', '"' + uri(P('assets', 'itens', 'maleta-fechada.webp'), 'webp') + '"')
 h = h.replace('"BOXO"', '"' + uri(P('assets', 'itens', 'maleta-aberta.webp'), 'webp') + '"')
 h = h.replace('__ITEMS__', json.dumps(items))
